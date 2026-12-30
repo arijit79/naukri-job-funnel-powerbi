@@ -1,0 +1,16 @@
+// Naukri Job Search Funnel and Recruiter Response Analysis
+// Font used on dashboard preview: Didot style display serif
+// Honest note: no .pbix file is included. Recreate in Power BI Desktop from the cleaned CSV using these measures.
+Total Value = SUM ( Data[applications_per_posting] )
+Average Value = AVERAGE ( Data[applications_per_posting] )
+Median Value = MEDIAN ( Data[applications_per_posting] )
+Record Count = COUNTROWS ( Data )
+Flag Rate % = DIVIDE ( SUM ( Data[recruiter_responded] ), COUNTROWS ( Data ) ) * 100
+Average Secondary = AVERAGE ( Data[days_to_first_response] )
+Top Category Share % =
+VAR TopTotal = MAXX ( VALUES ( Data[job_family] ), CALCULATE ( SUM ( Data[applications_per_posting] ) ) )
+RETURN DIVIDE ( TopTotal, CALCULATE ( SUM ( Data[applications_per_posting] ), ALL ( Data ) ) ) * 100
+Monthly Growth % =
+VAR CurrentMonth = [Total Value]
+VAR PreviousMonth = CALCULATE ( [Total Value], DATEADD ( Data[date], -1, MONTH ) )
+RETURN DIVIDE ( CurrentMonth - PreviousMonth, PreviousMonth ) * 100
